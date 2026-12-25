@@ -1,0 +1,54 @@
+/* Re-Harsh Atelier v33: deliberate editorial UI, crisp contrast, consistent controls. */
+:root,:root[data-theme="light"]{
+ --bg:#f3f5f7;--panel:#ffffff;--panel2:#f8fafb;--panel3:#e9eef1;
+ --text:#18232d;--muted:#647482;--line:#dce3e8;--accent:#286b78;--accent2:#205662;--accent-soft:#e4f0f1;
+ --green:#287a5d;--red:#b64f54;--amber:#986b2e;--shadow:0 1px 2px rgba(17,35,46,.04),0 8px 28px rgba(17,35,46,.055);
+ --focus:0 0 0 3px rgba(40,107,120,.18);color-scheme:light;
+}
+:root[data-theme="dark"]{
+ --bg:#11171c;--panel:#192229;--panel2:#202c34;--panel3:#293740;
+ --text:#edf3f5;--muted:#a0afb7;--line:#34434c;--accent:#82bbc0;--accent2:#a1d0d1;--accent-soft:#243c40;
+ --green:#7bc4a3;--red:#e28b8f;--amber:#d6b078;--shadow:0 12px 34px rgba(0,0,0,.22);
+ --focus:0 0 0 3px rgba(130,187,192,.22);color-scheme:dark;
+}
+html,body{font-family:"Aptos Narrow","Aptos","Segoe UI",sans-serif!important;font-feature-settings:"ss01" on;letter-spacing:0!important}
+body,button,input,select,textarea{font-family:"Aptos Narrow","Aptos","Segoe UI",sans-serif!important;font-stretch:normal!important}
+.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:25px 16px 18px}
+.brand b{font-size:19px;letter-spacing:-.45px;font-weight:700}.brand small{font-size:10px;letter-spacing:1.05px;font-weight:600}
+.side-label,.eyebrow{letter-spacing:1.25px;font-size:10px;font-weight:700}
+.nav-item{min-height:43px;border-radius:11px;padding:9px 12px;font-size:13.5px;font-weight:600;gap:12px;color:var(--muted)}
+.nav-item .nav-icon{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:currentColor}
+.nav-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.nav-item.active{background:var(--accent-soft);color:var(--accent2);border-color:color-mix(in srgb,var(--accent) 22%,transparent)}
+.nav-item:hover{transform:none;background:var(--panel2);color:var(--text)}
+.main{padding-inline:clamp(22px,3.2vw,48px)}.topbar{height:78px;margin-bottom:28px;border-color:var(--line)}.topbar h1{font-size:27px;letter-spacing:-.8px;font-weight:700}
+.panel,.metric,.question-browser,.question-card,.concept-reader,.pd-question,.pd-work>section,.pd-work>.panel,.schema-card{border-radius:15px;box-shadow:var(--shadow)}
+.panel{padding:22px}.metric{border-radius:14px;padding:18px 19px}.metric strong{font-size:30px;letter-spacing:-.9px;font-weight:700}
+.btn,.small-btn,.icon-btn{border-radius:10px;font-weight:650;letter-spacing:.005em}.btn{min-height:42px;padding-inline:17px}.btn-primary{background:var(--accent);border-color:var(--accent)}.btn-primary:hover{background:var(--accent2)}
+/* Editor: a composed IDE surface, not a textarea inside a card. */
+.editor-panel{padding:0!important;overflow:visible!important;border-radius:16px!important;background:var(--panel)!important}
+.editor-heading{min-height:58px;padding:13px 17px!important;border-bottom:1px solid var(--line)!important;background:var(--panel2)!important;border-radius:16px 16px 0 0;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.editor-heading b{font-size:13px!important;font-weight:700!important;letter-spacing:.1px}.editor-language{display:inline-flex;align-items:center;min-height:23px;padding:3px 9px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--muted);font-size:10px;font-weight:650;letter-spacing:.35px}
+.editor-tools{display:flex;gap:7px}.editor-tools .small-btn{min-height:30px;padding:0 10px;font-size:11px;background:var(--panel);border-color:var(--line)}
+.rh-monaco-host{height:auto!important;min-height:340px!important;border:0!important;border-radius:0!important;background:var(--panel)!important;box-shadow:none!important;overflow:hidden!important}
+.rh-monaco-host .monaco-editor,.rh-monaco-host .monaco-editor-background,.rh-monaco-host .margin{background:var(--panel)!important}
+.rh-monaco-host .monaco-editor .overflow-guard{border-radius:0!important}
+.rh-monaco-host .monaco-editor .minimap{opacity:.72}
+.editor-footer{min-height:61px;padding:11px 16px!important;border-top:1px solid var(--line)!important;background:var(--panel2)!important;border-radius:0 0 16px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.editor-footer>span{font-size:11px;color:var(--muted);font-weight:550}.editor-footer>div{display:flex;gap:8px}.editor-footer .btn{min-height:36px;font-size:12px}
+.rh-editor-help,.pd-editor-help{display:flex;flex-wrap:wrap;gap:6px;padding:9px 15px!important;background:var(--panel2);border-top:1px solid var(--line)}
+.rh-editor-help span,.pd-editor-help span{font-size:10px!important;padding:4px 7px!important;border:1px solid var(--line)!important;border-radius:6px!important;background:var(--panel)!important;color:var(--muted)!important}
+.query-result,.pd-output,.pd-inspector,.pd-expected{border-radius:13px!important}
+.theme-toggle{border-radius:11px!important}.theme-toggle .theme-glyph{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--accent-soft);color:var(--accent2)}
+button, a, .panel, .metric, .nav-item, input, select{transition:background-color .24s ease,border-color .24s ease,color .2s ease,box-shadow .24s ease,transform .2s cubic-bezier(.2,.75,.25,1)}
+button:active,.btn:active{transform:scale(.985)}
+:focus-visible{outline:0!important;box-shadow:var(--focus)!important}
+@media(max-width:820px){.editor-panel{border-radius:13px!important}.editor-heading{padding:11px 12px!important}.rh-monaco-host{min-height:300px!important}.editor-footer{align-items:flex-start;flex-direction:column}.editor-footer>div{width:100%}.editor-footer .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* v34: calmer colour depth and clearer IDE hierarchy */
+:root,:root[data-theme="light"]{--bg:#eef2f5;--panel:#ffffff;--panel2:#f4f7f9;--panel3:#e5edf1;--text:#172733;--muted:#596d79;--line:#d2dde3;--accent:#356f83;--accent2:#28596c;--accent-soft:#dcebf0;--shadow:0 2px 5px rgba(22,48,62,.045),0 12px 32px rgba(22,48,62,.065)}
+:root[data-theme="dark"]{--bg:#111a21;--panel:#192630;--panel2:#202f3a;--panel3:#293c48;--text:#eff5f7;--muted:#a7b8c1;--line:#354955;--accent:#83b9c7;--accent2:#a5d0d8;--accent-soft:#29434e;--shadow:0 14px 36px rgba(0,0,0,.28)}
+.rh-monaco-host{border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
+.rh-monaco-host .monaco-editor .parameter-hints-widget .signature{font-size:13px!important;line-height:1.55!important}
+.rh-monaco-host .monaco-editor .parameter-hints-widget .documentation{font-size:12px!important;line-height:1.5!important}

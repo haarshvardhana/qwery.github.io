@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="description" content="A focused SQL and Python Pandas practice workspace with guided lessons, instant feedback and progress tracking.">
+  <title>Qwery · SQL & Pandas Practice</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="brand/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pandas.css">
+  <link rel="stylesheet" href="intellisense.css?v=24">
+  <link rel="stylesheet" href="launch.css?v=1">
+  <link rel="stylesheet" href="product.css?v=2">
+  <link rel="stylesheet" href="theme.css?v=2">
+  <link rel="stylesheet" href="atelier.css?v=33">
+  <link rel="stylesheet" href="qwery.css?v=46">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="Qwery home">
+      <img class="brand-image" src="brand/icon-192.png" alt=""><span><b>Qwery</b><small>SQL · PYTHON PRACTICE</small></span>
+    </a>
+    <div class="side-label">HOME</div>
+    <nav>
+      <button class="nav-item active" data-page="dashboard"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span> Overview</button>
+      <div class="side-label nav-group-label">SQL WORKSPACE</div>
+      <button class="nav-item" data-page="practice"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="2.8"/><path d="M4 5v6c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8V5M4 11v6c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8v-6"/></svg></span> SQL Practice <em>200</em></button>
+      <button class="nav-item" data-page="concepts"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4.5h14v15H5zM8 8h8M8 12h8M8 16h5"/></svg></span> SQL Concepts <em>Learn</em></button>
+      <div class="side-label nav-group-label">PANDAS WORKSPACE</div>
+      <button class="nav-item" data-page="pandas-practice"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 7.5h8.1a3.2 3.2 0 1 0-3.2-3.2v1.2H8.4a3.4 3.4 0 0 0 0 6.8h7.2a3.4 3.4 0 1 1 0 6.8H8.4a3.2 3.2 0 1 0 3.2 3.2v-1.2h4.1"/><circle cx="15.2" cy="4.3" r=".45" fill="currentColor"/><circle cx="8.8" cy="19.7" r=".45" fill="currentColor"/></svg></span> Pandas Practice <em>210</em></button>
+      <button class="nav-item" data-page="pandas-concepts"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4.5h14v15H5zM8 8h8M8 12h5M8 16h8"/></svg></span> Pandas Concepts <em>Learn</em></button>
+      <button class="nav-item qwery-feedback-link" data-page="suggestions" type="button"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span> Suggestions <em>Feedback</em></button>
+      <div class="side-label nav-group-label">YOUR ACTIVITY</div>
+      <button class="nav-item" data-page="analytics"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 16v-4M13 16V8M18 16V5"/></svg></span> Progress analytics</button>
+      <button class="nav-item" data-page="review"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 9a7 7 0 0 1 12-2l2 5M4 12l2 5a7 7 0 0 0 12-2"/></svg></span> Revision queue <em id="review-count">0</em></button>
+      <button class="nav-item" data-page="schema"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg></span> Database schema</button>
+      <button class="nav-item" data-page="settings"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1 1.9-2 2-1.9-1.1a7.8 7.8 0 0 1-1.5.6l-.5 2.1h-2.8l-.5-2.1a7.8 7.8 0 0 1-1.5-.6L8 19l-2-2 1.1-1.9a7.8 7.8 0 0 1-.6-1.5L4.4 13v-2.8l2.1-.5a7.8 7.8 0 0 1 .6-1.5L6 6.3l2-2 1.9 1.1a7.8 7.8 0 0 1 1.5-.6l.5-2.1h2.8l.5 2.1a7.8 7.8 0 0 1 1.5.6l1.9-1.1 2 2-1.1 1.9a7.8 7.8 0 0 1 .6 1.5l2.1.5V13l-2.1.5a7.8 7.8 0 0 1-.7 1.5Z"/></svg></span> Backup & settings</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-runtime">
+        <div class="runtime-heading"><span class="runtime-heading-mark"></span><span>LOCAL ENGINES</span></div>
+        <div class="engine-card engine-card-sql">
+          <span class="engine-symbol sql-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7.5" ry="3"/><path d="M4.5 5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V5M4.5 11v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg></span>
+          <div class="engine-copy"><div class="engine-top"><b id="db-state">Starting SQL engine</b><span class="engine-status-dot" id="db-dot"></span></div><small id="db-detail">Preparing local PostgreSQL database…</small></div>
+        </div>
+        <div class="engine-card engine-card-python">
+          <span class="engine-symbol python-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c-4.1 0-4.3 1.8-4.3 4v2.2h5.1v1.5H5.8C3.7 10.7 3 12.3 3 14.5S4.2 19 6.4 19h2v-2.5c0-2.2 1.8-3.8 4-3.8h4c1.8 0 3.2-1.5 3.2-3.3V7c0-2.2-1.8-4-4-4H12Z"/><circle cx="14.6" cy="6.7" r=".8" fill="currentColor" stroke="none"/><path d="M12 21c4.1 0 4.3-1.8 4.3-4v-2.2h-5.1v-1.5h7c2.1 0 2.8-1.6 2.8-3.8S19.8 5 17.6 5h-2v2.5c0 2.2-1.8 3.8-4 3.8h-4c-1.8 0-3.2 1.5-3.2 3.3V17c0 2.2 1.8 4 4 4H12Z"/><circle cx="9.4" cy="17.3" r=".8" fill="currentColor" stroke="none"/></svg></span>
+          <div class="engine-copy"><div class="engine-top"><b id="py-state">Python not started</b><span class="engine-status-dot" id="py-dot"></span></div><small id="py-detail">Python + Pandas loads when you open Pandas Practice.</small></div>
+        </div>
+        <div class="sidebar-quick-actions">
+          <span class="sidebar-online offline-pill"><i></i><span id="connection-label">Checking connection</span></span>
+          <button class="sidebar-install icon-btn" id="install-btn" hidden title="Install Qwery" aria-label="Install Qwery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m-4-4 4 4 4-4M5 17v3h14v-3"/></svg><span>Install</span></button>
+        </div>
+      </div>
+      <button class="nav-item theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme"><span class="theme-glyph" aria-hidden="true">◐</span><span class="theme-label">Dark appearance</span></button>
+      <div class="local-note">Your practice history stays on this device.</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">PERSONAL LEARNING WORKSPACE</div><h1 id="page-title">Overview</h1></div>
+      <div class="top-actions" aria-hidden="true"></div>
+    </header>
+
+    <section class="page active" id="dashboard">
+      <div class="section-head"><div><h2>All-workspace overview</h2><p>Your SQL and Pandas learning progress in one place.</p></div></div>
+      <div class="metric-grid combined-metrics">
+        <article class="metric"><div class="metric-label">Combined solved</div><strong id="all-solved">0/410</strong><small id="all-solved-sub">SQL 0/200 · Pandas 0/210</small></article>
+        <article class="metric"><div class="metric-label">Combined submissions</div><strong id="all-submissions">0</strong><small id="all-accuracy">Combined accuracy 0%</small></article>
+        <article class="metric"><div class="metric-label">SQL completion</div><strong id="all-sql-completion">0%</strong><small id="all-sql-detail">0 of 200 solved</small></article>
+        <article class="metric"><div class="metric-label">Pandas completion</div><strong id="all-pandas-completion">0%</strong><small id="all-pandas-detail">0 of 210 solved</small></article>
+      </div>
+      <div class="welcome-card">
+        <div><div class="eyebrow light">YOUR POSTGRESQL TRAINING</div><h2>Get better at SQL and Pandas, one problem at a time.</h2><p>Choose a question, write your solution, run it, and learn from clear feedback. Your progress stays on this device.</p></div>
+        <button class="btn btn-light" data-go="practice">Continue practising <span>→</span></button>
+      </div>
+      <div class="section-head"><div><h2>SQL performance</h2><p>PostgreSQL workspace metrics.</p></div><span class="muted" id="last-active">No practice yet</span></div>
+      <div class="metric-grid">
+        <article class="metric"><div class="metric-label">Questions solved <span>✓</span></div><strong id="metric-solved">0</strong><small id="metric-solved-sub">0 attempted · of 210 total</small></article>
+        <article class="metric"><div class="metric-label">Question completion <span>◔</span></div><strong id="metric-completion">0%</strong><small>Distinct solved / total bank</small></article>
+        <article class="metric"><div class="metric-label">Answer accuracy <span>◎</span></div><strong id="metric-accuracy">0%</strong><small id="metric-accuracy-sub">0 accepted / 0 submissions</small></article>
+        <article class="metric"><div class="metric-label">First-attempt accuracy <span>↗</span></div><strong id="metric-first">0%</strong><small id="metric-first-sub">0 first-try accepts</small></article>
+        <article class="metric"><div class="metric-label">Total submissions <span>⌁</span></div><strong id="metric-attempts">0</strong><small id="metric-failed">0 incorrect submissions</small></article>
+        <article class="metric"><div class="metric-label">Practice streak <span>♨</span></div><strong id="metric-streak">0 days</strong><small id="metric-streak-sub">Best: 0 days</small></article>
+      </div>
+      <div class="section-head"><div><h2>Pandas performance</h2><p>Python and DataFrame practice metrics.</p></div><button class="text-btn" data-go="pandas-practice">Open Pandas practice →</button></div>
+      <div class="metric-grid">
+        <article class="metric"><div class="metric-label">Questions solved</div><strong id="pd-overview-solved">0</strong><small id="pd-overview-solved-sub">0 attempted · of 210 total</small></article>
+        <article class="metric"><div class="metric-label">Question completion</div><strong id="pd-overview-completion">0%</strong><small>Distinct solved / total bank</small></article>
+        <article class="metric"><div class="metric-label">Answer accuracy</div><strong id="pd-overview-accuracy">0%</strong><small id="pd-overview-accuracy-sub">0 accepted / 0 submissions</small></article>
+        <article class="metric"><div class="metric-label">First-attempt accuracy</div><strong id="pd-overview-first">0%</strong><small id="pd-overview-first-sub">0 first-try accepts</small></article>
+        <article class="metric"><div class="metric-label">Total submissions</div><strong id="pd-overview-attempts">0</strong><small id="pd-overview-failed">0 incorrect submissions</small></article>
+        <article class="metric"><div class="metric-label">Code runs</div><strong id="pd-overview-runs">0</strong><small>Executions, not submissions</small></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel"><div class="panel-head"><div><h3>Pandas topic mastery</h3><p>Accepted questions by topic</p></div><button class="text-btn" data-go="analytics">Full analytics →</button></div><div id="pd-topic-overview" class="topic-list"></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Recent Pandas activity</h3><p>Latest Python submissions</p></div></div><div id="pd-recent-activity" class="activity-list empty-state">Your Pandas activity will appear here.</div></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel"><div class="panel-head"><div><h3>SQL topic mastery</h3><p>Accepted questions by topic</p></div><button class="text-btn" data-go="analytics">Full analytics →</button></div><div id="topic-overview" class="topic-list"></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Recent activity</h3><p>Your latest submissions</p></div></div><div id="recent-activity" class="activity-list empty-state">Your activity will appear here.</div></article>
+      </div>
+      <article class="panel"><div class="panel-head"><div><h3>Practice consistency</h3><p>Submissions per day · last 30 days</p></div><span class="muted" id="activity-total">0 submissions</span></div><div id="activity-chart" class="activity-chart"></div></article>
+      <div class="footnote">Completion = distinct questions accepted ÷ all questions. Accuracy = accepted submissions ÷ all answer submissions. Running a query does not count as an attempt.</div>
+    </section>
+
+    <section class="page" id="practice">
+      <div class="practice-layout">
+        <aside class="question-browser panel">
+          <div class="browser-title"><div><h3>Question bank</h3><p><span id="question-total">200</span> interview exercises</p></div><span class="count-chip" id="question-shown">200</span></div>
+          <input id="question-search" class="search-input" placeholder="Search question or concept…">
+          <div class="filter-row"><select id="topic-filter"><option value="all">All topics</option></select><select id="difficulty-filter"><option value="all">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+          <div class="filter-row"><select id="status-filter"><option value="all">All questions</option><option value="unsolved">Not solved</option><option value="solved">Solved</option><option value="bookmarked">Bookmarked</option><option value="review">Needs revision</option></select><select id="sort-filter"><option value="bank">Question order</option><option value="weak">Weakest first</option><option value="attempts">Most attempted</option></select></div>
+          <div class="mode-row"><button class="mode-btn active" id="mode-topic">Topic list</button><button class="mode-btn" id="mode-random">Shuffle</button></div>
+          <div class="question-list" id="question-list"></div>
+        </aside>
+        <div class="practice-main">
+          <div class="empty-work panel" id="empty-work"><div class="empty-icon">⌘</div><h2>Choose a question to begin</h2><p>Pick a topic, choose a challenge and write your PostgreSQL query.</p><button class="btn btn-primary" id="first-question">Start with question 1</button></div>
+          <div id="question-work" hidden>
+            <article class="panel question-card">
+              <div class="question-meta"><div><span class="tag" id="current-topic"></span><span class="tag tag-muted" id="current-level"></span><span class="tag tag-muted" id="current-time"></span></div><div class="question-actions"><button class="small-btn" id="bookmark-btn">☆ Bookmark</button><button class="small-btn" id="review-btn">＋ Revision</button></div></div>
+              <div class="eyebrow" id="question-number">QUESTION 001</div><h2 id="current-title"></h2><p id="current-prompt"></p>
+              <div class="schema-hint"><b>Tables available</b><span id="current-schema"></span></div>
+              <section class="expected-output" id="expected-output">
+                <div class="expected-head"><div><b>Expected output</b><small>Target columns and a preview of the result</small></div><span class="expected-status" id="expected-status">Preparing…</span></div>
+                <div id="expected-content" class="expected-content"><span class="muted">Waiting for PostgreSQL to initialise…</span></div>
+              </section>
+              <div class="question-stats" id="current-stats"></div>
+            </article>
+            <article class="panel editor-panel">
+              <div class="editor-heading"><div><b>SQL editor</b><span class="editor-language">PostgreSQL</span></div><div class="editor-tools"><button class="small-btn" id="format-btn">Format</button><button class="small-btn" id="clear-btn">Clear</button><button class="small-btn editor-fullscreen-btn" id="sql-fullscreen" type="button" aria-label="Expand SQL editor" title="Expand editor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg><span>Expand</span></button></div></div>
+              <textarea id="sql-editor" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="-- Write your PostgreSQL query here&#10;SELECT ..."></textarea>
+              <div class="rh-editor-help"><span>Ctrl + Space: suggestions</span><span>Type ( : function signature</span><span>↑ ↓ + Enter: select</span></div>
+              <div class="editor-footer"><span id="editor-status">Ready · Ctrl + Enter to run</span><div><button class="btn btn-secondary" id="run-btn">▶ Run query</button><button class="btn btn-primary" id="submit-btn">✓ Submit answer</button></div></div>
+              <div id="query-result" class="query-result" hidden></div>
+              <div class="solution-row"><button class="text-btn" id="hint-btn">Show hint <span id="hint-used"></span></button><button class="text-btn" id="solution-btn">Reveal solution</button><button class="text-btn" id="next-btn">Next question →</button></div>
+              <div id="hint-box" class="reveal-box" hidden></div><div id="solution-box" class="reveal-box" hidden></div>
+            </article>
+            <article class="panel personal-panel">
+              <div class="panel-head"><div><h3>My learning notes</h3><p>Save what you learned or what to remember next time.</p></div><span class="save-state" id="note-state"></span></div>
+              <textarea id="question-note" placeholder="Example: I forgot that filtering after aggregation requires HAVING…"></textarea>
+              <div class="notes-footer"><label><input type="checkbox" id="mark-review"> Add to revision queue</label><button class="btn btn-secondary" id="save-note-btn">Save notes</button></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="concepts">
+      <div class="concept-hero">
+        <div><div class="eyebrow light">THE POSTGRESQL TEXTBOOK</div><h2>Learn SQL properly. From first query to advanced PostgreSQL.</h2><p>Clear explanations, runnable examples, practical patterns and interview-focused notes.</p></div>
+        <div class="concept-hero-stat"><strong id="concept-completed">0/0</strong><span>lessons completed</span></div>
+      </div>
+      <div class="concept-layout">
+        <aside class="panel concept-browser">
+          <div class="panel-head"><div><h3>Learning path</h3><p id="concept-count">Loading lessons…</p></div></div>
+          <input id="concept-search" class="search-input" placeholder="Search concepts…">
+          <div class="concept-filters" id="concept-level-filters"><button class="concept-filter active" data-level="All">All levels</button><button class="concept-filter" data-level="Beginner">Beginner</button><button class="concept-filter" data-level="Intermediate">Intermediate</button><button class="concept-filter" data-level="Advanced">Advanced</button></div>
+          <div id="concept-list" class="concept-list"></div>
+        </aside>
+        <article class="panel concept-reader" id="concept-reader">
+          <div class="concept-empty"><div class="empty-icon">▣</div><h2>Choose a lesson to start</h2><p>Start with the foundations or jump to any topic in the learning path.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="pandas-practice">
+      <div class="concept-hero pandas-hero"><div><div class="eyebrow light">PYTHON · PANDAS PRACTICE</div><h2>Work with real data. Think like an analyst.</h2><p>210 exercises from foundational DataFrames to advanced transformations.</p></div><div class="concept-hero-stat"><strong id="pd-solved">0/210</strong><span>questions solved</span></div></div>
+      <div class="pd-metrics"><article class="metric"><div class="metric-label">Attempted</div><strong id="pd-attempted">0</strong></article><article class="metric"><div class="metric-label">Solved</div><strong id="pd-solved-metric">0</strong></article><article class="metric"><div class="metric-label">Accuracy</div><strong id="pd-accuracy">0%</strong></article><article class="metric"><div class="metric-label">Submissions</div><strong id="pd-submissions">0</strong></article></div>
+      <div class="pd-layout"><aside class="panel pd-browser"><div class="panel-head"><div><h3>Pandas question bank</h3><p>210 interview exercises</p></div><span class="count-chip" id="pd-count">210</span></div><input id="pd-search" class="search-input" placeholder="Search questions…"><div class="filter-row"><select id="pd-topic"><option value="all">All topics</option></select><select id="pd-level"><option value="all">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div><div class="filter-row"><select id="pd-status"><option value="all">All questions</option><option value="unsolved">Not solved</option><option value="solved">Solved</option><option value="bookmarked">Bookmarked</option><option value="review">Revision queue</option></select><button class="mode-btn" id="pd-shuffle">⇄ Shuffle</button></div><div id="pd-question-list" class="question-list"></div></aside>
+      <div class="pd-work"><article class="panel pd-question"><div class="question-meta"><div><span class="tag" id="pd-current-topic">Pandas</span><span class="tag tag-muted" id="pd-current-level">Beginner</span></div><div><button class="small-btn" id="pd-bookmark">☆ Bookmark</button> <button class="small-btn" id="pd-review">＋ Revision</button></div></div><div class="eyebrow" id="pd-number">QUESTION 001</div><h2 id="pd-title">Choose a question</h2><p id="pd-prompt">Select an exercise from the list.</p><div class="schema-hint"><b>Dataset</b><span>sales DataFrame · order_id, customer, city, category, product, quantity, unit_price, discount, order_date, status, revenue</span></div><label class="pd-note-label" for="pd-note">My notes</label><textarea id="pd-note" class="pd-note" placeholder="Record what you learned, mistakes to revisit, or a useful Pandas pattern…"></textarea></article>
+      <article class="panel editor-panel"><div class="editor-heading"><div><b>Python editor</b><span class="editor-language">Python · Pandas</span></div><div class="editor-tools"><button class="small-btn" id="pd-format">Format code</button><button class="small-btn" id="pd-clear">Clear</button><button class="small-btn" id="pd-solution">Show solution</button><button class="small-btn editor-fullscreen-btn" id="pd-fullscreen" type="button" aria-label="Expand Python editor" title="Expand editor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg><span>Expand</span></button></div></div><div class="pd-editor-help"><span>Tab: indent</span><span>Shift + Tab: outdent</span><span>Ctrl + Enter: run</span><span>Last expression displays automatically</span><span>Variables persist between runs</span><span>Ctrl + Space: suggestions</span><span>Type ( : argument hints</span></div><textarea id="pd-editor" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="# Explore the dataset like a normal Python notebook\nsales.head()\n\n# You can also assign variables and inspect them\ncity_sales = sales[sales['city'] == 'Delhi']\ncity_sales.head()"></textarea><div class="editor-footer"><span id="pd-runtime-status">Python runtime loads on first use</span><div><button class="btn btn-secondary" id="pd-run">▶ Run code</button><button class="btn btn-primary" id="pd-submit">✓ Submit answer</button></div></div><section class="pd-dataset-tools"><div class="pd-dataset-head"><div><b>Dataset explorer</b><small>Inspect the sales DataFrame without writing code.</small></div><span class="editor-language" id="pd-dataset-count">sales · loading rows…</span></div><div class="pd-dataset-actions"><label class="pd-dataset-picker">DataFrame <select id="pd-dataset-select"><option value="sales">sales</option><option value="customers">customers</option><option value="products">products</option><option value="orders">orders</option><option value="order_items">order_items</option><option value="returns">returns</option><option value="inventory">inventory</option></select></label><button class="small-btn" data-pd-inspect="head">Preview rows</button><button class="small-btn" data-pd-inspect="columns">Columns & types</button><button class="small-btn" data-pd-inspect="describe">Summary statistics</button><button class="small-btn" data-pd-inspect="info">Dataset info</button></div><div id="pd-inspector" class="pd-inspector" hidden></div></section><div id="pd-output" class="query-result" hidden></div><section class="pd-expected panel-inner" id="pd-expected"><div class="expected-head"><div><b>Expected output</b><small>Reference result for this question</small></div><span class="expected-status" id="pd-expected-status">Ready</span></div><div id="pd-expected-content" class="expected-content"></div></section><div class="solution-row"><button class="text-btn" id="pd-hint">Show hint</button><button class="text-btn" id="pd-next">Next question →</button></div><div id="pd-hint-box" class="reveal-box" hidden></div><div id="pd-solution-box" class="reveal-box pd-solution-box" hidden></div></article></div></div>
+    </section>
+    <section class="page" id="pandas-concepts"><div class="concept-hero pandas-hero"><div><div class="eyebrow light">THE PANDAS TEXTBOOK</div><h2>Learn Pandas from the foundations to advanced analysis.</h2><p>Python basics, data cleaning, transformations, analytics and performance.</p></div><div class="concept-hero-stat"><strong id="pd-lessons-done">0/30</strong><span>lessons completed</span></div></div><div class="concept-layout"><aside class="panel concept-browser"><div class="panel-head"><div><h3>Pandas learning path</h3><p>30 detailed lessons</p></div></div><input id="pdc-search" class="search-input" placeholder="Search lessons…"><div id="pdc-list" class="concept-list"></div></aside><article class="panel concept-reader" id="pdc-reader"><div class="concept-empty"><div class="empty-icon">▤</div><h2>Choose a Pandas lesson</h2><p>Start with Python foundations or jump to an advanced topic.</p></div></article></div></section>
+
+    <section class="page" id="analytics">
+      <div class="section-head"><div><h2>Progress analytics</h2><p>Understand what is improving and what needs more work.</p></div><button class="btn btn-secondary" id="export-analytics">Export analytics CSV</button></div>
+      <div class="analytics-tabs"><button class="mode-btn active" data-analytics-tab="combined">Combined</button><button class="mode-btn" data-analytics-tab="sql">SQL</button><button class="mode-btn" data-analytics-tab="pandas">Pandas</button></div>
+      <div id="analytics-combined" class="analytics-summary panel"><h3>Combined progress</h3><div id="analytics-combined-content" class="combined-analytics-grid"></div></div>
+      <div id="analytics-pandas" class="analytics-summary" hidden>
+        <div class="metric-grid compact" id="pd-analytics-metrics"></div>
+        <div class="dashboard-grid">
+          <article class="panel"><div class="panel-head"><div><h3>Pandas topic performance</h3><p>Completion and submission accuracy by topic</p></div></div><div id="pd-topic-analytics" class="topic-list"></div></article>
+          <article class="panel"><div class="panel-head"><div><h3>Pandas difficulty breakdown</h3><p>Beginner, Intermediate and Advanced</p></div></div><div id="pd-difficulty-analytics" class="topic-list"></div></article>
+        </div>
+        <article class="panel"><div class="panel-head"><div><h3>Pandas questions to revisit</h3><p>Incorrect attempts, unsolved work and flagged questions</p></div></div><div id="pd-weak-questions" class="activity-list"></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Pandas submission history</h3><p>Run history and submitted answers</p></div><span class="muted" id="pd-history-count">0 records</span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Date</th><th>Question</th><th>Result</th><th>Time</th><th>Attempt</th></tr></thead><tbody id="pd-submission-history"></tbody></table></div></article>
+      </div>
+      <div id="analytics-sql" hidden>
+      <div class="metric-grid compact">
+        <article class="metric"><div class="metric-label">Solved questions</div><strong id="a-solved">0</strong><small>Unique accepted questions</small></article>
+        <article class="metric"><div class="metric-label">Incorrect submissions</div><strong id="a-wrong">0</strong><small>Answers not accepted</small></article>
+        <article class="metric"><div class="metric-label">Average attempts / solved</div><strong id="a-attempts">0</strong><small>Including first attempt</small></article>
+        <article class="metric"><div class="metric-label">Average solve time</div><strong id="a-time">—</strong><small>Accepted questions</small></article>
+        <article class="metric"><div class="metric-label">Query runs</div><strong id="a-runs">0</strong><small>Run Query executions, not submissions</small></article>
+        <article class="metric"><div class="metric-label">Hints opened</div><strong id="a-hints">0</strong><small>Across all questions</small></article>
+        <article class="metric"><div class="metric-label">Solutions revealed</div><strong id="a-solutions">0</strong><small>Across all questions</small></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel"><div class="panel-head"><div><h3>Topic performance</h3><p>Accuracy and solved coverage</p></div></div><div id="topic-analytics" class="topic-list"></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Difficulty breakdown</h3><p>Progress by challenge level</p></div></div><div id="difficulty-analytics" class="topic-list"></div></article>
+      </div>
+      <article class="panel"><div class="panel-head"><div><h3>Questions to revisit</h3><p>Repeated misses, long solve times and unsolved questions</p></div><button class="text-btn" data-go="review">Open revision queue →</button></div><div id="weak-questions" class="activity-list"></div></article>
+      <article class="panel"><div class="panel-head"><div><h3>Submission history</h3><p>Every answer you submitted, including incorrect attempts</p></div><span class="muted" id="history-count">0 records</span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Date</th><th>Question</th><th>Result</th><th>Time</th><th>Attempt #</th></tr></thead><tbody id="submission-history"></tbody></table></div></article>
+      </div>
+    </section>
+
+    <section class="page" id="review">
+      <div class="section-head"><div><h2>Revision queue</h2><p>Questions from both SQL and Pandas that need another look.</p></div><button class="btn btn-secondary" id="review-unsolved">Add all unsolved</button></div>
+      <article class="panel"><div id="revision-list" class="revision-list"></div></article>
+    </section>
+
+    <section class="page" id="schema">
+      <div class="section-head"><div><h2>Practice database</h2><p>One e-commerce and product analytics dataset used across the question bank.</p></div><span class="tag tag-success" id="schema-engine">Starting engine…</span></div>
+      <article class="panel"><div id="schema-status" class="schema-status">Initialising local PostgreSQL…</div><div class="schema-grid">
+        <div><b>customers</b><code>customer_id · full_name · email · phone · city · signup_date</code></div>
+        <div><b>orders</b><code>order_id · customer_id · order_date · status · total_amount</code></div>
+        <div><b>order_items</b><code>order_item_id · order_id · product_id · quantity · unit_price</code></div>
+        <div><b>products</b><code>product_id · product_name · sku · category · price · supplier_id</code></div>
+        <div><b>suppliers</b><code>supplier_id · supplier_name · email · city</code></div>
+        <div><b>categories</b><code>category_id · category_name · parent_category_id</code></div>
+        <div><b>events</b><code>event_id · user_id · event_type · created_at · properties JSONB</code></div>
+        <div><b>support_tickets</b><code>ticket_id · customer_id · created_at · issue</code></div>
+        <div><b>shipments</b><code>shipment_id · order_id · shipped_at</code></div>
+        <div><b>customer_updates</b><code>update_id · email · full_name · updated_at</code></div>
+        <div><b>product_metrics</b><code>product_id · revenue · units</code></div>
+      </div>
+      <div class="schema-divider"><h3>Pandas workspace</h3><p>Python runtime status and local DataFrames available for practice.</p></div>
+      <div class="pandas-engine-status"><div class="engine-top"><span class="status-dot" id="schema-py-dot"></span><b id="schema-py-state">Python not started</b></div><small id="schema-py-detail">Open Pandas Practice to initialise Python, Pandas and NumPy in this browser.</small></div>
+      <div class="schema-grid pandas-schema-grid">
+        <div class="schema-dataset-card"><b>sales</b><code>order_id · customer · city · category · product · quantity · unit_price · discount · order_date · status · revenue</code><small>Primary e-commerce practice DataFrame</small><small id="pd-count-sales">Loads with the Python runtime</small></div>
+        <div class="schema-dataset-card"><b>customers</b><code>customer · city</code><small>One row per distinct customer and city</small><small id="pd-count-customers">Derived from sales</small></div>
+        <div class="schema-dataset-card"><b>products</b><code>product · category · unit_price</code><small>Distinct products and listed unit prices</small><small id="pd-count-products">Derived from sales</small></div>
+        <div class="schema-dataset-card"><b>orders</b><code>order_id · customer · order_date · status</code><small>Order-level view of the sales records</small><small id="pd-count-orders">Derived from sales</small></div>
+        <div class="schema-dataset-card"><b>order_items</b><code>order_id · product · quantity · unit_price · discount · revenue</code><small>Line-item view for product analysis</small><small id="pd-count-order-items">Derived from sales</small></div>
+        <div class="schema-dataset-card"><b>returns</b><code>order_id · customer · product · quantity · revenue</code><small>Rows where order status is Returned</small><small id="pd-count-returns">Derived from sales</small></div>
+        <div class="schema-dataset-card"><b>inventory</b><code>product · category · units_sold · revenue</code><small>Product-level aggregated sales volume and revenue</small><small id="pd-count-inventory">Derived from sales</small></div>
+      </div>
+      <div class="schema-actions"><button class="btn btn-secondary" id="reset-db-btn">Reset sample database</button><span class="muted">Resetting the SQL database does not erase your learning history.</span></div></article>
+    </section>
+
+    <section class="page" id="settings">
+      <div class="section-head"><div><h2>Backup & settings</h2><p>Keep your question history and personal notes safe.</p></div></div>
+      <div class="settings-grid">
+        <article class="panel"><div class="settings-icon">⇩</div><h3>Export full backup</h3><p>Download your submissions, notes, bookmarks, revision list, settings and saved SQL drafts.</p><button class="btn btn-primary" id="backup-btn">Download backup JSON</button></article>
+        <article class="panel"><div class="settings-icon">⇧</div><h3>Restore backup</h3><p>Restore a previously exported QueryLab backup. Existing local progress will be replaced.</p><input type="file" id="restore-file" accept=".json,application/json"><button class="btn btn-secondary" id="restore-btn">Choose backup file</button></article>
+        <article class="panel"><div class="settings-icon">▤</div><h3>Export submission history</h3><p>Download a spreadsheet-friendly CSV containing every submitted answer.</p><button class="btn btn-secondary" id="backup-csv-btn">Download attempts CSV</button></article>
+        <article class="panel"><div class="settings-icon">⚠</div><h3>Reset learning progress</h3><p>Permanently clear local attempts, notes, bookmarks and revision flags. Export a backup first.</p><button class="btn btn-danger" id="reset-progress-btn">Reset all progress</button></article>
+      </div>
+      <article class="panel install-panel"><div><h3>Offline use</h3><p>Open the website once while online, wait for PostgreSQL to finish loading, then install it or use the same browser. The service worker caches the app shell and SQL engine files for later offline sessions.</p><p class="muted">Your database and progress are saved in this browser profile. Do not clear site data unless you have exported a backup.</p></div><div class="offline-status" id="offline-status">Checking offline readiness…</div></article>
+    </section>
+    <section class="page" id="suggestions">
+      <div class="suggestions-wrap">
+        <div class="suggestions-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></div>
+        <div class="eyebrow">YOUR VOICE SHAPES QWERY</div>
+        <h2>Help make Qwery better!</h2>
+        <p>Have an idea, spotted a bug, or want a new feature? I'd love to hear from you.</p>
+        <p>Your suggestions and feedback help shape what comes next on Qwery.</p>
+        <div class="suggestions-email-label">Send your thoughts to:</div>
+        <a class="suggestions-email" href="https://mail.google.com/mail/?view=cm&fs=1&to=connect.hvn%40gmail.com&su=Qwery%20Feedback" target="_blank" rel="noopener noreferrer">connect.hvn@gmail.com</a>
+        <p class="suggestions-closing">Whether it's a small improvement or a completely new idea, feel free to reach out. Every suggestion is welcome!</p>
+        <a class="btn btn-primary suggestions-gmail" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&fs=1&to=connect.hvn%40gmail.com&su=Qwery%20Feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 3.1-8 5.2-8-5.2V7l8 5.2L20 7v1.1Z"/></svg> Send a suggestion with Gmail</a>
+      </div>
+    </section>
+    <footer>Qwery <span>SQL + Python practice · Local-first · Your progress belongs to you</span></footer>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+  // Shared status bridge: available to classic scripts and ES modules, even if an older cached module calls setStatus().
+  window.setStatus = function(message, state) {
+    const text = String(message ?? '');
+    const statusNode = document.getElementById('pd-runtime-status');
+    if (statusNode) statusNode.textContent = text;
+    const label = state || (text.includes('ready') ? 'ready' : text.toLowerCase().includes('failed') || text.toLowerCase().includes('could not') ? 'bad' : 'loading');
+    [['py-state','py-dot'],['schema-py-state','schema-py-dot']].forEach(([labelId,dotId]) => {
+      const node = document.getElementById(labelId), dot = document.getElementById(dotId);
+      if (node) node.textContent = label === 'ready' ? 'Python + Pandas ready' : label === 'bad' ? 'Python unavailable' : label === 'idle' ? 'Python not started' : 'Starting Python engine';
+      if (dot) { dot.classList.toggle('ok', label === 'ready'); dot.classList.toggle('bad', label === 'bad'); }
+    });
+    ['py-detail','schema-py-detail'].forEach(id => { const node=document.getElementById(id); if(node) node.textContent=text; });
+  };
+  window.setStatus('Python + Pandas loads when you open Pandas Practice.', 'idle');
+</script>
+<script type="module" src="diagnostics.js?v=2"></script>
+<script type="module" src="app.js"></script>
+<script type="module" src="pandas.js?v=18"></script>
+<script type="module" src="monaco-bridge.js?v=46"></script>
+<script src="editor-fullscreen.js?v=46"></script>
+</body>
+</html>
